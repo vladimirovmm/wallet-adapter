@@ -22,20 +22,20 @@ import {
   WalletReadyState
 } from './BaseAdapter';
 
-interface ConnectPontemAccount {
+export interface ConnectPontemAccount {
   address: MaybeHexString;
   method: string;
   publicKey: MaybeHexString;
   status: number;
 }
 
-interface PontemAccount {
+export interface PontemAccount {
   address: MaybeHexString;
   publicKey?: MaybeHexString;
   authKey?: MaybeHexString;
   isConnected: boolean;
 }
-interface IPontemWallet {
+export interface IPontemWallet {
   connect: () => Promise<ConnectPontemAccount>;
   account(): Promise<MaybeHexString>;
   publicKey(): Promise<MaybeHexString>;
@@ -62,7 +62,7 @@ interface IPontemWallet {
   onNetworkChange(listener: (network: NetworkInfo) => void): Promise<void>;
 }
 
-interface PontemWindow extends Window {
+export interface PontemWindow extends Window {
   pontem?: IPontemWallet;
 }
 
@@ -103,8 +103,8 @@ export class PontemWalletAdapter extends BaseWalletAdapter {
   protected _wallet: PontemAccount | null;
 
   constructor({
-                timeout = 10000
-              }: PontemWalletAdapterConfig = {}) {
+    timeout = 10000
+  }: PontemWalletAdapterConfig = {}) {
     super();
 
     this._provider = typeof window !== 'undefined' ? window.pontem : undefined;
