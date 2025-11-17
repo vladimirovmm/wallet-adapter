@@ -25,7 +25,7 @@ export interface IPontemWallet {
     }>;
     isConnected(): Promise<boolean>;
     signTransaction(transaction: Types.TransactionPayload, options?: any): Promise<Uint8Array>;
-    signMessage(message: SignMessagePayload): Promise<{
+    signMessage(message: SignMessagePayload, options?: any): Promise<{
         success: boolean;
         result: SignMessageResponse;
     }>;

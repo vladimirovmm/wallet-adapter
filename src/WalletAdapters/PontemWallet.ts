@@ -51,7 +51,7 @@ export interface IPontemWallet {
   }>;
   isConnected(): Promise<boolean>;
   signTransaction(transaction: Types.TransactionPayload, options?: any): Promise<Uint8Array>;
-  signMessage(message: SignMessagePayload): Promise<{
+  signMessage(message: SignMessagePayload, options?: any): Promise<{
     success: boolean;
     result: SignMessageResponse;
   }>;
@@ -260,13 +260,13 @@ export class PontemWalletAdapter extends BaseWalletAdapter {
     }
   }
 
-  async signMessage(messagePayload: SignMessagePayload): Promise<SignMessageResponse> {
+  async signMessage(messagePayload: SignMessagePayload, options?: any): Promise<SignMessageResponse> {
     try {
       const wallet = this._wallet;
       const provider = this._provider || window.pontem;
       if (!wallet || !provider) throw new WalletNotConnectedError();
 
-      const response = await provider?.signMessage(messagePayload);
+      const response = await provider?.signMessage(messagePayload, options);
       if (response.success) {
         return response.result;
       } else {
