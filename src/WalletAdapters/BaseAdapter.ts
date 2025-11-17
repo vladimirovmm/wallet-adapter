@@ -103,17 +103,16 @@ export interface SignMessageResponse {
   address: string;
   application: string;
   chainId: number;
-  fullMessage: string; // The message that was generated to sign
-  message: string; // The message passed in by the user
+  fullMessage: string;    // The message that was generated to sign
+  message: string;        // The message passed in by the user
   nonce: string;
-  prefix: string; // Should always be APTOS
-  signature: string; // The signed full message
+  prefix: string;         // Should always be APTOS
+  signature: Uint8Array;  // The signed full message
 }
 
 export abstract class BaseWalletAdapter
   extends EventEmitter<WalletAdapterEvents>
-  implements WalletAdapter
-{
+  implements WalletAdapter {
   abstract name: WalletName;
 
   abstract url: string;
